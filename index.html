@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ömer Aydın — Avionics &amp; Embedded Systems R&amp;D Portfolio</title>
+    <meta
+      name="description"
+      content="Engineering portfolio of Ömer Aydın — Avionics and Embedded Systems R&D, Electronics Product Development, PCB/CAD Prototyping, and Hardware Test."
+    />
+    <meta property="og:title" content="Ömer Aydın — Avionics & Embedded Systems R&D" />
+    <meta
+      property="og:description"
+      content="End-to-end hardware R&D: schematic & PCB design, SMD/THT assembly, wiring harnesses, ESP32/ESP32-S3 firmware, Inventor CAD, and hardware verification."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="stylesheet" href="./src/styles/main.css" />
+  </head>
+  <body>
+    <canvas id="pcb-canvas" aria-hidden="true"></canvas>
+    <div class="floating-hardware" id="floating-hardware" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand">
+          <span class="brand-mark">OA</span>
+          <span>Ömer Aydın</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#projects" id="nav-projects">Projects</a>
+          <a href="#experience" id="nav-experience">Experience</a>
+          <a href="#workshop" id="nav-workshop">Workshop</a>
+          <a href="#capabilities" id="nav-capabilities">Capabilities</a>
+          <a href="#education" id="nav-education">Education</a>
+          <a href="#notice" id="nav-notice">Confidentiality</a>
+        </nav>
+
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang-btn="tr" aria-pressed="false">TR</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container">
+          <div class="hero-top-grid">
+            <div>
+              <div class="status-badge">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="hero-badge">AVIONICS R&amp;D · READ-ONLY SHOWCASE</span>
+              </div>
+
+              <div class="hero-identity-row">
+                <div class="avatar-portal">
+                  <div class="avatar-portal-inner">
+                    <img
+                      id="profile-avatar"
+                      src="./assets/avatar.jpg"
+                      alt="Ömer Aydın hardware engineer avatar"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <h1 class="hero-title">Ömer Aydın</h1>
+                  <div class="hero-role" id="hero-role">
+                    Avionics and Embedded Systems R&amp;D | Electronics Product Development
+                  </div>
+                </div>
+              </div>
+
+              <p class="hero-headline" id="hero-headline"></p>
+              <p class="hero-summary" id="hero-summary"></p>
+
+              <div class="hero-meta-row">
+                <span id="hero-location"></span>
+                <span aria-hidden="true">·</span>
+                <span id="hero-languages"></span>
+              </div>
+
+              <div class="hero-actions">
+                <a href="#projects" class="btn btn-primary" id="hero-cta-projects"></a>
+                <a href="#workshop" class="btn btn-secondary" id="hero-cta-workshop"></a>
+              </div>
+            </div>
+
+            <aside class="hero-art-panel" aria-label="Hardware lab telemetry art">
+              <div class="hero-art-header">
+                <span>BENCH · ESP32 · 3D CAD · RF</span>
+                <span class="hero-art-live">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span>LIVE SIGNAL</span>
+                </span>
+              </div>
+              <svg viewBox="0 0 360 250" class="hero-art-svg" role="img" aria-label="Oscilloscope waveform, ESP32 chip, and 3D printer gantry art">
+                <defs>
+                  <linearGradient id="benchGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.22" />
+                    <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.08" />
+                  </linearGradient>
+                </defs>
+                <!-- Graticule grid -->
+                <g stroke="#1a2636" stroke-width="1">
+                  <line x1="0" y1="50" x2="360" y2="50" />
+                  <line x1="0" y1="100" x2="360" y2="100" />
+                  <line x1="0" y1="150" x2="360" y2="150" />
+                  <line x1="0" y1="200" x2="360" y2="200" />
+                  <line x1="72" y1="0" x2="72" y2="250" />
+                  <line x1="144" y1="0" x2="144" y2="250" />
+                  <line x1="216" y1="0" x2="216" y2="250" />
+                  <line x1="288" y1="0" x2="288" y2="250" />
+                </g>
+                <!-- Animated sine & PWM traces -->
+                <path
+                  d="M12 72 Q42 28 72 72 T132 72 T192 72 T252 72 T312 72 T348 72"
+                  fill="none"
+                  stroke="#22d3ee"
+                  stroke-width="2.2"
+                  class="osc-wave-anim"
+                />
+                <path
+                  d="M12 112 H36 V88 H68 V112 H102 V88 H134 V112 H168 V88 H200 V112 H234 V88 H266 V112 H300 V88 H332 V112 H348"
+                  fill="none"
+                  stroke="#f59e0b"
+                  stroke-width="1.6"
+                  opacity="0.82"
+                />
+                <!-- ESP32 board module silhouette -->
+                <g transform="translate(26, 138)">
+                  <rect width="128" height="86" rx="8" fill="#0d1520" stroke="#22d3ee" stroke-width="1.6" />
+                  <rect x="22" y="16" width="52" height="52" rx="4" fill="url(#benchGrad)" stroke="#94a3b8" stroke-width="1.2" />
+                  <text x="48" y="45" text-anchor="middle" fill="#f8fafc" font-family="monospace" font-size="10" font-weight="700">ESP32-S3</text>
+                  <path d="M84 22 H112 V30 H92 V38 H112 V46 H92" fill="none" stroke="#f59e0b" stroke-width="1.6" />
+                  <circle cx="96" cy="64" r="4" fill="#10b981" />
+                  <circle cx="110" cy="64" r="4" fill="#22d3ee" />
+                </g>
+                <!-- Animated 3D printer gantry -->
+                <g transform="translate(188, 134)">
+                  <rect width="146" height="92" rx="8" fill="#0d1520" stroke="#f59e0b" stroke-width="1.6" />
+                  <line x1="14" y1="28" x2="132" y2="28" stroke="#334863" stroke-width="2.5" />
+                  <g class="nozzle-travel">
+                    <rect x="58" y="16" width="30" height="20" rx="3" fill="#131c28" stroke="#22d3ee" stroke-width="1.5" />
+                    <polygon points="69,36 77,36 73,46" fill="#f59e0b" />
+                  </g>
+                  <path d="M40 76 H106 L98 56 H48 Z" fill="rgba(16, 185, 129, 0.16)" stroke="#10b981" stroke-width="1.5" />
+                  <line x1="45" y1="63" x2="101" y2="63" stroke="#10b981" stroke-width="1" stroke-dasharray="4 2" />
+                  <line x1="43" y1="70" x2="103" y2="70" stroke="#10b981" stroke-width="1" />
+                  <rect x="20" y="78" width="106" height="5" rx="2" fill="#64748b" />
+                </g>
+              </svg>
+            </aside>
+          </div>
+
+          <div class="metrics-grid" id="hero-metrics"></div>
+        </div>
+      </section>
+
+      <section class="craft-marquee-section" aria-label="Hardware and engineering disciplines">
+        <div class="craft-marquee-row left" id="craft-marquee-top"></div>
+        <div class="craft-marquee-row right" id="craft-marquee-bottom"></div>
+      </section>
+
+      <section class="section" id="projects">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title" id="section-projects-title"></h2>
+            <p class="section-sub" id="section-projects-sub"></p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Project categories">
+            <button type="button" class="filter-btn active" data-filter="all" id="filter-all" aria-pressed="true"></button>
+            <button type="button" class="filter-btn" data-filter="embedded" id="filter-embedded" aria-pressed="false"></button>
+            <button type="button" class="filter-btn" data-filter="mechanical" id="filter-mechanical" aria-pressed="false"></button>
+            <button type="button" class="filter-btn" data-filter="diagnostics" id="filter-diagnostics" aria-pressed="false"></button>
+          </div>
+
+          <div class="projects-grid" id="projects-grid"></div>
+        </div>
+      </section>
+
+      <section class="section" id="experience">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title" id="section-experience-title"></h2>
+            <p class="section-sub" id="section-experience-sub"></p>
+          </div>
+          <div class="timeline" id="experience-timeline"></div>
+        </div>
+      </section>
+
+      <section class="section" id="workshop">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title" id="section-workshop-title"></h2>
+            <p class="section-sub" id="section-workshop-sub"></p>
+          </div>
+
+          <div class="workshop-grid">
+            <figure class="workshop-photo-card" style="margin: 0;">
+              <img
+                src="./assets/workshop.jpg"
+                alt="Ömer Aydın personal electronics and prototyping workshop in Ankara"
+                loading="lazy"
+              />
+              <figcaption class="workshop-caption" id="workshop-caption"></figcaption>
+            </figure>
+
+            <div class="workshop-side">
+              <div class="panel-card">
+                <h3 id="workshop-equipment-title"></h3>
+                <ul class="exp-bullets" id="workshop-equipment"></ul>
+              </div>
+              <div class="panel-card">
+                <h3 id="workshop-delivery-title"></h3>
+                <div class="workflow-list" id="workshop-workflow"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="capabilities">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title" id="section-capabilities-title"></h2>
+            <p class="section-sub" id="section-capabilities-sub"></p>
+          </div>
+          <div class="capabilities-grid" id="capabilities-grid"></div>
+        </div>
+      </section>
+
+      <section class="section" id="education">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title" id="section-education-title"></h2>
+          </div>
+          <div class="edu-layout">
+            <div class="edu-stack" id="education-list"></div>
+            <div class="certs-card" id="certifications-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="notice" style="border-bottom: 0;">
+        <div class="container">
+          <div class="contact-box">
+            <div>
+              <h2 class="section-title" id="section-notice-title"></h2>
+              <p class="section-sub" id="section-notice-sub"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© 2026 Ömer Aydın · Ankara, Türkiye</span>
+        <span id="footer-note"></span>
+      </div>
+    </footer>
+
+    <div
+      class="modal-backdrop"
+      id="project-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <button type="button" class="modal-close" id="modal-close-btn">ESC · Close</button>
+        <div id="modal-body"></div>
+      </div>
+    </div>
+
+    <script type="module" src="./src/scripts/app.js"></script>
+  </body>
+</html>
